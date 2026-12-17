@@ -14,6 +14,20 @@ channel and width to set on your router.
 
 macOS 14+, Swift 6, SwiftUI + Swift Charts + CoreWLAN. No third-party dependencies.
 
+## Install
+
+Download **WiFiLanes-<version>.dmg** from the [latest release](https://github.com/inaitlab/wifilanes/releases/latest),
+open it and drag **WiFi Lanes** to Applications. Or with Homebrew:
+
+```bash
+brew tap inaitlab/tap
+brew trust inaitlab/tap        # newer Homebrew asks you to trust third-party taps once
+brew install --cask wifi-lanes
+```
+
+On first launch, allow Location access: macOS only shows Wi-Fi network names to apps that have it.
+Your location is never stored or sent anywhere. Signed with Developer ID and notarized by Apple.
+
 ## Build
 
 ```sh

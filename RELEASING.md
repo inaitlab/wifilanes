@@ -16,8 +16,8 @@ Homebrew cask in your own tap (github.com/inaitlab/homebrew-tap).
        --apple-id <your Apple ID email> --team-id 3GYFC32TY6
    ```
    (It prompts for the app-specific password and stores it in the keychain.)
-3. **GitHub.** Create the repo `inaitlab/wifilanes` and push this one. Create
-   `inaitlab/homebrew-tap` with `Casks/wifi-lanes.rb` from `packaging/homebrew/`.
+3. **GitHub.** Done: `inaitlab/wifilanes` (only `main` is pushed; the local `dev-history` branch
+   stays private) and `inaitlab/homebrew-tap` (local clone at `~/ios/homebrew-tap`).
 
 ## Each release
 
@@ -30,7 +30,7 @@ Homebrew cask in your own tap (github.com/inaitlab/homebrew-tap).
    gh release create v<version> build/release/WiFiLanes-<version>.dmg --title "WiFi Lanes <version>" --notes "…"
    ```
 4. In the tap, set `version` and `sha256` (printed by the script) in `Casks/wifi-lanes.rb`, push.
-5. Check on a clean account or Mac: `brew install --cask inaitlab/tap/wifi-lanes`, open the app,
+5. Check on a clean account or Mac: `brew tap inaitlab/tap && brew trust inaitlab/tap && brew install --cask wifi-lanes`, open the app,
    grant Location, and confirm network names appear.
 
 `tools/release.sh --local` runs the same build and packaging without Developer ID or

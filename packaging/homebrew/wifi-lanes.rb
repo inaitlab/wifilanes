@@ -1,5 +1,5 @@
 # Homebrew cask for WiFi Lanes. Copy to github.com/inaitlab/homebrew-tap as Casks/wifi-lanes.rb,
-# then: brew install inaitlab/tap/wifi-lanes
+# then: brew tap inaitlab/tap && brew trust inaitlab/tap && brew install --cask wifi-lanes
 # On each release, update `version` and `sha256` (tools/release.sh prints the SHA-256).
 cask "wifi-lanes" do
   version "1.0"
@@ -15,7 +15,7 @@ cask "wifi-lanes" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "WiFi Lanes.app"
 
