@@ -1,0 +1,63 @@
+name: WiFiLanes
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    # Product identity: change it here only.
+    APP_DISPLAY_NAME: WiFi Lanes
+    APP_BUNDLE_ID: io.github.inaitlab.wifilanes
+    DEVELOPMENT_TEAM: 3GYFC32TY6
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  WiFiLanes:
+    type: application
+    platform: macOS
+    sources:
+      - WiFiLanes
+    info:
+      path: WiFiLanes/App/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSLocationUsageDescription: WiFi Lanes needs Location access because macOS only reveals Wi-Fi network names (SSID/BSSID) to apps with Location permission. Your location is never stored or sent anywhere.
+        NSLocationWhenInUseUsageDescription: WiFi Lanes needs Location access because macOS only reveals Wi-Fi network names (SSID/BSSID) to apps with Location permission. Your location is never stored or sent anywhere.
+    entitlements:
+      path: WiFiLanes/App/WiFiLanes.entitlements
+      properties:
+        com.apple.security.personal-information.location: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: $(APP_DISPLAY_NAME)
+        PRODUCT_MODULE_NAME: WiFiLanes
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        COMBINE_HIDPI_IMAGES: YES
+  WiFiLanesTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - WiFiLanesTests
+    dependencies:
+      - target: WiFiLanes
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/WiFi Lanes.app/Contents/MacOS/WiFi Lanes"
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  WiFiLanes:
+    build:
+      targets:
+        WiFiLanes: all
+        WiFiLanesTests: [test]
+    test:
+      targets: [WiFiLanesTests]

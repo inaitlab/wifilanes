@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		15D627D3C3FC0A13B363A497 /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82177BC6D30AA4ADAECAC3CA /* Styles.swift */; };
+		1FAA16004B6A731766D7A0DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD4FE4C852D09C0022719BBA /* Assets.xcassets */; };
+		2065C6126E12912F1668F8AC /* WiFiRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D72FDC7AE992069AB78216D /* WiFiRecoveryTests.swift */; };
+		2F6FCF880217B7683EA2587A /* InterferenceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10284E4645DAFABDBE8AC50 /* InterferenceCard.swift */; };
+		3426D528479560F6AF018BA7 /* ChannelScorerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */; };
+		34D735622E285DFC8E79D02A /* WiFiScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F04F724B1C849C960300EA0 /* WiFiScanner.swift */; };
+		43B6D4FBE702B6310B96BBFF /* AlertRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08EC4C1ED4469122D66D96A5 /* AlertRulesTests.swift */; };
+		44B65559589FFFC286979BD0 /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D26E69735ACFA52420BC1EA0 /* Monitor.swift */; };
+		4730B48DF9ECAE0AC2415C26 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29C51F288DD141CB7C2CE098 /* AppSettings.swift */; };
+		5549635C45D832D2E0F64644 /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D076C12912BE3C84DAB50FCE /* MainWindow.swift */; };
+		581E9CB666DA482609C6A8E5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F7244DDAABC868E0F85343C /* SettingsView.swift */; };
+		65AE0608249C5E1F40EF4A4D /* LocationAuthorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE686422256DB6055EA9038 /* LocationAuthorizer.swift */; };
+		72FC2C2AC3DBF5CF1E8E9FAE /* StressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C78EDD4244D8F6CC351A178 /* StressTests.swift */; };
+		82009A047F33238DC4823202 /* ScanModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B01E9D47A5CED104084BC34D /* ScanModels.swift */; };
+		8A959A7330E44A631A609D8B /* ChannelMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4B5F746D02410D28A8DF44 /* ChannelMath.swift */; };
+		8DA48FE9D7F97A9190941E4C /* Regions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21CF98D3C4AE19A2F373EC1 /* Regions.swift */; };
+		8F500E00274295CB79C927B5 /* ChannelScorer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C22CDB1E2150B35DB4CE9573 /* ChannelScorer.swift */; };
+		9138CD36A75EC74F8656D274 /* WiFiLanesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94EB00BA9FC382146651C94 /* WiFiLanesApp.swift */; };
+		946906C8CC1FD8B0E77DD11A /* RecommendationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763A33584F448D7E0903E935 /* RecommendationCard.swift */; };
+		A40E2905532C37F0A68049D6 /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3B25EB110090BAC49EAB64 /* MenuBarLabel.swift */; };
+		A448695FC42EFB246DB4E5C4 /* MockScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE640F68638BCFCA868C6C2 /* MockScanner.swift */; };
+		AA00B4D118414945215FA5C6 /* AppNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A728186968C818E829BB108A /* AppNavigation.swift */; };
+		AD2EF652C918438A0CD6CB5E /* MetricTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1ED8B71D89C636E4AB6D44 /* MetricTile.swift */; };
+		AF0EABBF4C15DEAF64F0CF3A /* OptionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E213AAAC0A8D9C3B6FE0292E /* OptionCard.swift */; };
+		B132564F38DD6B7874CA2608 /* AdvisorWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31E2F288E7CC8F5957E744C /* AdvisorWindow.swift */; };
+		BDF26B7AAFE8C310D8A0B7ED /* ChannelMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F923ED9903A83A53ECE09F0E /* ChannelMathTests.swift */; };
+		C45D246684529A375FBA21FF /* ChannelChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D91B37FE9AFCBFC961A0FF8 /* ChannelChart.swift */; };
+		C47D29DBE9A5C0A215353ED1 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFC9475281F8ABC1D8828A6 /* Notifier.swift */; };
+		E72204DE56DDACCF90762A24 /* MenuBarPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46AA4296DAC6326BBB51DA0B /* MenuBarPopover.swift */; };
+		ED4D00B921C7A7B3FCB4B346 /* MultiRegionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09E01CC4EFB4289F98E20E0 /* MultiRegionTests.swift */; };
+		F1CFF90ACEBDEAD9E1A74FD8 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E6100ACB9E10B5533E9B6C /* Fixtures.swift */; };
+		F7BAF5612138B17559414CEC /* WiFiEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F84537792054EF71DC985A00 /* WiFiEvents.swift */; };
+		FB0537EC61EF740D5FE9230D /* SegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502690DA8A561E8E9691DBAA /* SegmentedControl.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C76A09BF4345C815F2363975 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 876D9FECFB3E2F85F7126C45 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3857D20CEB837FB230AE9662;
+			remoteInfo = WiFiLanes;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08EC4C1ED4469122D66D96A5 /* AlertRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertRulesTests.swift; sourceTree = "<group>"; };
+		0D72FDC7AE992069AB78216D /* WiFiRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiRecoveryTests.swift; sourceTree = "<group>"; };
+		29C51F288DD141CB7C2CE098 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		2D33AD299194363DA39A3F7B /* WiFiLanesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WiFiLanesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D91B37FE9AFCBFC961A0FF8 /* ChannelChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelChart.swift; sourceTree = "<group>"; };
+		46AA4296DAC6326BBB51DA0B /* MenuBarPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopover.swift; sourceTree = "<group>"; };
+		4C78EDD4244D8F6CC351A178 /* StressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressTests.swift; sourceTree = "<group>"; };
+		502690DA8A561E8E9691DBAA /* SegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedControl.swift; sourceTree = "<group>"; };
+		590CAFBC5D865EA950B5C122 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5AE686422256DB6055EA9038 /* LocationAuthorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationAuthorizer.swift; sourceTree = "<group>"; };
+		5B4B5F746D02410D28A8DF44 /* ChannelMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelMath.swift; sourceTree = "<group>"; };
+		5BAC8020C13ECB17DF9A6230 /* WiFiLanes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WiFiLanes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		763A33584F448D7E0903E935 /* RecommendationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendationCard.swift; sourceTree = "<group>"; };
+		7F04F724B1C849C960300EA0 /* WiFiScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiScanner.swift; sourceTree = "<group>"; };
+		7F7244DDAABC868E0F85343C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		82177BC6D30AA4ADAECAC3CA /* Styles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Styles.swift; sourceTree = "<group>"; };
+		8FFC9475281F8ABC1D8828A6 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		99E6100ACB9E10B5533E9B6C /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		A523B5C2FBE6AD81998D7216 /* WiFiLanes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WiFiLanes.entitlements; sourceTree = "<group>"; };
+		A728186968C818E829BB108A /* AppNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigation.swift; sourceTree = "<group>"; };
+		B01E9D47A5CED104084BC34D /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
+		B31E2F288E7CC8F5957E744C /* AdvisorWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvisorWindow.swift; sourceTree = "<group>"; };
+		C09E01CC4EFB4289F98E20E0 /* MultiRegionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiRegionTests.swift; sourceTree = "<group>"; };
+		C22CDB1E2150B35DB4CE9573 /* ChannelScorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelScorer.swift; sourceTree = "<group>"; };
+		C94EB00BA9FC382146651C94 /* WiFiLanesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiLanesApp.swift; sourceTree = "<group>"; };
+		D076C12912BE3C84DAB50FCE /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
+		D10284E4645DAFABDBE8AC50 /* InterferenceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterferenceCard.swift; sourceTree = "<group>"; };
+		D26E69735ACFA52420BC1EA0 /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelScorerTests.swift; sourceTree = "<group>"; };
+		DDE640F68638BCFCA868C6C2 /* MockScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockScanner.swift; sourceTree = "<group>"; };
+		E213AAAC0A8D9C3B6FE0292E /* OptionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionCard.swift; sourceTree = "<group>"; };
+		E21CF98D3C4AE19A2F373EC1 /* Regions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Regions.swift; sourceTree = "<group>"; };
+		F84537792054EF71DC985A00 /* WiFiEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiEvents.swift; sourceTree = "<group>"; };
+		F923ED9903A83A53ECE09F0E /* ChannelMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelMathTests.swift; sourceTree = "<group>"; };
+		FC3B25EB110090BAC49EAB64 /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		FD4FE4C852D09C0022719BBA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FF1ED8B71D89C636E4AB6D44 /* MetricTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricTile.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1B03729390B4AD57185108C0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A728186968C818E829BB108A /* AppNavigation.swift */,
+				590CAFBC5D865EA950B5C122 /* Info.plist */,
+				A523B5C2FBE6AD81998D7216 /* WiFiLanes.entitlements */,
+				C94EB00BA9FC382146651C94 /* WiFiLanesApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		20777A245BA660AB53E5DCBE /* WiFiLanesTests */ = {
+			isa = PBXGroup;
+			children = (
+				08EC4C1ED4469122D66D96A5 /* AlertRulesTests.swift */,
+				F923ED9903A83A53ECE09F0E /* ChannelMathTests.swift */,
+				D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */,
+				99E6100ACB9E10B5533E9B6C /* Fixtures.swift */,
+				C09E01CC4EFB4289F98E20E0 /* MultiRegionTests.swift */,
+				4C78EDD4244D8F6CC351A178 /* StressTests.swift */,
+				0D72FDC7AE992069AB78216D /* WiFiRecoveryTests.swift */,
+			);
+			path = WiFiLanesTests;
+			sourceTree = "<group>";
+		};
+		21E8945AE744B105FED1AAAF /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				B01E9D47A5CED104084BC34D /* ScanModels.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		42FCB7DE62446D82540D2360 /* WiFiLanes */ = {
+			isa = PBXGroup;
+			children = (
+				FD4FE4C852D09C0022719BBA /* Assets.xcassets */,
+				FE6B39618D6112B925BC752C /* Analysis */,
+				1B03729390B4AD57185108C0 /* App */,
+				21E8945AE744B105FED1AAAF /* Model */,
+				E700C68A216467F28C3AFEB1 /* Monitoring */,
+				98A0587B7197A00039953C19 /* Scanning */,
+				5133B3E48612AD4C2DA5E2C7 /* Views */,
+			);
+			path = WiFiLanes;
+			sourceTree = "<group>";
+		};
+		5133B3E48612AD4C2DA5E2C7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B31E2F288E7CC8F5957E744C /* AdvisorWindow.swift */,
+				2D91B37FE9AFCBFC961A0FF8 /* ChannelChart.swift */,
+				D10284E4645DAFABDBE8AC50 /* InterferenceCard.swift */,
+				D076C12912BE3C84DAB50FCE /* MainWindow.swift */,
+				FC3B25EB110090BAC49EAB64 /* MenuBarLabel.swift */,
+				46AA4296DAC6326BBB51DA0B /* MenuBarPopover.swift */,
+				FF1ED8B71D89C636E4AB6D44 /* MetricTile.swift */,
+				E213AAAC0A8D9C3B6FE0292E /* OptionCard.swift */,
+				763A33584F448D7E0903E935 /* RecommendationCard.swift */,
+				502690DA8A561E8E9691DBAA /* SegmentedControl.swift */,
+				7F7244DDAABC868E0F85343C /* SettingsView.swift */,
+				82177BC6D30AA4ADAECAC3CA /* Styles.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		98A0587B7197A00039953C19 /* Scanning */ = {
+			isa = PBXGroup;
+			children = (
+				5AE686422256DB6055EA9038 /* LocationAuthorizer.swift */,
+				DDE640F68638BCFCA868C6C2 /* MockScanner.swift */,
+				F84537792054EF71DC985A00 /* WiFiEvents.swift */,
+				7F04F724B1C849C960300EA0 /* WiFiScanner.swift */,
+			);
+			path = Scanning;
+			sourceTree = "<group>";
+		};
+		CDAD0833280502A2B347DE44 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5BAC8020C13ECB17DF9A6230 /* WiFiLanes.app */,
+				2D33AD299194363DA39A3F7B /* WiFiLanesTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E700C68A216467F28C3AFEB1 /* Monitoring */ = {
+			isa = PBXGroup;
+			children = (
+				29C51F288DD141CB7C2CE098 /* AppSettings.swift */,
+				D26E69735ACFA52420BC1EA0 /* Monitor.swift */,
+				8FFC9475281F8ABC1D8828A6 /* Notifier.swift */,
+			);
+			path = Monitoring;
+			sourceTree = "<group>";
+		};
+		EA0D348D9A538EB21594F280 = {
+			isa = PBXGroup;
+			children = (
+				42FCB7DE62446D82540D2360 /* WiFiLanes */,
+				20777A245BA660AB53E5DCBE /* WiFiLanesTests */,
+				CDAD0833280502A2B347DE44 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FE6B39618D6112B925BC752C /* Analysis */ = {
+			isa = PBXGroup;
+			children = (
+				5B4B5F746D02410D28A8DF44 /* ChannelMath.swift */,
+				C22CDB1E2150B35DB4CE9573 /* ChannelScorer.swift */,
+				E21CF98D3C4AE19A2F373EC1 /* Regions.swift */,
+			);
+			path = Analysis;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3857D20CEB837FB230AE9662 /* WiFiLanes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6B78E27DA010BE7364903B4 /* Build configuration list for PBXNativeTarget "WiFiLanes" */;
+			buildPhases = (
+				D5D7CEDFBB6F852E88DB4D98 /* Sources */,
+				81D36B6C2428271AD9A2C58B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WiFiLanes;
+			packageProductDependencies = (
+			);
+			productName = WiFiLanes;
+			productReference = 5BAC8020C13ECB17DF9A6230 /* WiFiLanes.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C4236C776C6AA5FB3BEF55D7 /* WiFiLanesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82A1B611F22121F6EDB3E3B2 /* Build configuration list for PBXNativeTarget "WiFiLanesTests" */;
+			buildPhases = (
+				7D142BE43F5A48CE8471D9F1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				14CA712913C93BB6C9819ECB /* PBXTargetDependency */,
+			);
+			name = WiFiLanesTests;
+			packageProductDependencies = (
+			);
+			productName = WiFiLanesTests;
+			productReference = 2D33AD299194363DA39A3F7B /* WiFiLanesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		876D9FECFB3E2F85F7126C45 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3857D20CEB837FB230AE9662 = {
+						DevelopmentTeam = 3GYFC32TY6;
+						ProvisioningStyle = Automatic;
+					};
+					C4236C776C6AA5FB3BEF55D7 = {
+						DevelopmentTeam = 3GYFC32TY6;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B9F772B2E411D62E2B570E77 /* Build configuration list for PBXProject "WiFiLanes" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EA0D348D9A538EB21594F280;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CDAD0833280502A2B347DE44 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3857D20CEB837FB230AE9662 /* WiFiLanes */,
+				C4236C776C6AA5FB3BEF55D7 /* WiFiLanesTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		81D36B6C2428271AD9A2C58B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FAA16004B6A731766D7A0DA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D142BE43F5A48CE8471D9F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				43B6D4FBE702B6310B96BBFF /* AlertRulesTests.swift in Sources */,
+				BDF26B7AAFE8C310D8A0B7ED /* ChannelMathTests.swift in Sources */,
+				3426D528479560F6AF018BA7 /* ChannelScorerTests.swift in Sources */,
+				F1CFF90ACEBDEAD9E1A74FD8 /* Fixtures.swift in Sources */,
+				ED4D00B921C7A7B3FCB4B346 /* MultiRegionTests.swift in Sources */,
+				72FC2C2AC3DBF5CF1E8E9FAE /* StressTests.swift in Sources */,
+				2065C6126E12912F1668F8AC /* WiFiRecoveryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D5D7CEDFBB6F852E88DB4D98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B132564F38DD6B7874CA2608 /* AdvisorWindow.swift in Sources */,
+				AA00B4D118414945215FA5C6 /* AppNavigation.swift in Sources */,
+				4730B48DF9ECAE0AC2415C26 /* AppSettings.swift in Sources */,
+				C45D246684529A375FBA21FF /* ChannelChart.swift in Sources */,
+				8A959A7330E44A631A609D8B /* ChannelMath.swift in Sources */,
+				8F500E00274295CB79C927B5 /* ChannelScorer.swift in Sources */,
+				2F6FCF880217B7683EA2587A /* InterferenceCard.swift in Sources */,
+				65AE0608249C5E1F40EF4A4D /* LocationAuthorizer.swift in Sources */,
+				5549635C45D832D2E0F64644 /* MainWindow.swift in Sources */,
+				A40E2905532C37F0A68049D6 /* MenuBarLabel.swift in Sources */,
+				E72204DE56DDACCF90762A24 /* MenuBarPopover.swift in Sources */,
+				AD2EF652C918438A0CD6CB5E /* MetricTile.swift in Sources */,
+				A448695FC42EFB246DB4E5C4 /* MockScanner.swift in Sources */,
+				44B65559589FFFC286979BD0 /* Monitor.swift in Sources */,
+				C47D29DBE9A5C0A215353ED1 /* Notifier.swift in Sources */,
+				AF0EABBF4C15DEAF64F0CF3A /* OptionCard.swift in Sources */,
+				946906C8CC1FD8B0E77DD11A /* RecommendationCard.swift in Sources */,
+				8DA48FE9D7F97A9190941E4C /* Regions.swift in Sources */,
+				82009A047F33238DC4823202 /* ScanModels.swift in Sources */,
+				FB0537EC61EF740D5FE9230D /* SegmentedControl.swift in Sources */,
+				581E9CB666DA482609C6A8E5 /* SettingsView.swift in Sources */,
+				15D627D3C3FC0A13B363A497 /* Styles.swift in Sources */,
+				F7BAF5612138B17559414CEC /* WiFiEvents.swift in Sources */,
+				9138CD36A75EC74F8656D274 /* WiFiLanesApp.swift in Sources */,
+				34D735622E285DFC8E79D02A /* WiFiScanner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		14CA712913C93BB6C9819ECB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3857D20CEB837FB230AE9662 /* WiFiLanes */;
+			targetProxy = C76A09BF4345C815F2363975 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		22AE666E53139795DA1F292B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WiFi Lanes.app/Contents/MacOS/WiFi Lanes";
+			};
+			name = Debug;
+		};
+		24F9D599B3E548EF734C1F4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WiFiLanes/App/WiFiLanes.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WiFiLanes/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = WiFiLanes;
+				PRODUCT_NAME = "$(APP_DISPLAY_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		91EC62E73A9A7B560E162EE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WiFiLanes/App/WiFiLanes.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WiFiLanes/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
+				PRODUCT_MODULE_NAME = WiFiLanes;
+				PRODUCT_NAME = "$(APP_DISPLAY_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C416223312835DD5F2960B81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = io.github.inaitlab.wifilanes;
+				APP_DISPLAY_NAME = "WiFi Lanes";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3GYFC32TY6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		DD37DC50D05B678BB7F9C67D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WiFi Lanes.app/Contents/MacOS/WiFi Lanes";
+			};
+			name = Release;
+		};
+		DF107D05DA3C2BB82D52C966 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = io.github.inaitlab.wifilanes;
+				APP_DISPLAY_NAME = "WiFi Lanes";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3GYFC32TY6;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		82A1B611F22121F6EDB3E3B2 /* Build configuration list for PBXNativeTarget "WiFiLanesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22AE666E53139795DA1F292B /* Debug */,
+				DD37DC50D05B678BB7F9C67D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B9F772B2E411D62E2B570E77 /* Build configuration list for PBXProject "WiFiLanes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF107D05DA3C2BB82D52C966 /* Debug */,
+				C416223312835DD5F2960B81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D6B78E27DA010BE7364903B4 /* Build configuration list for PBXNativeTarget "WiFiLanes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24F9D599B3E548EF734C1F4F /* Debug */,
+				91EC62E73A9A7B560E162EE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 876D9FECFB3E2F85F7126C45 /* Project object */;
+}
