@@ -98,9 +98,10 @@ WiFi Lanes asks once at first launch. It never reads your location.
   System Settings. To turn it on later: **System Settings › Privacy & Security › Location Services ›
   WiFi Lanes**. Names appear after an automatic rescan a few seconds later.
 
-If the prompt never appears (for example, after a rebuild with a different signature), reset it:
-`tccutil reset Location io.github.inaitlab.wifilanes` (use your bundle ID). Debug builds use their own
-ID, `io.github.inaitlab.wifilanes.dev`, so they keep separate settings and permissions.
+If the prompt never appears, click **Allow Location Access** in the app; after 2 seconds it offers to
+open Location Settings instead. This can happen when a copy with a different signature already has a
+decision on file. (`tccutil reset Location` doesn't help: it fails on recent macOS.) Debug builds use
+their own ID, `io.github.inaitlab.wifilanes.dev`, so they keep separate settings and permissions.
 
 ## How scoring works
 
