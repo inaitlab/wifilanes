@@ -25,15 +25,16 @@ brew trust inaitlab/tap        # newer Homebrew asks you to trust third-party ta
 brew install --cask wifi-lanes
 ```
 
-If Homebrew asks for your password, your account probably can't write to `/Applications`. Installing
-to your own Applications folder doesn't need one:
+A clean install doesn't need your password. If Homebrew asks for it:
+
+- **WiFi Lanes is already in Applications.** macOS stops your terminal from changing an installed app, so
+  Homebrew retries as root. Allow your terminal in System Settings › Privacy & Security › App Management,
+  or quit the app, move it to the Trash and install again. Your settings are kept.
+- **Your account can't write to `/Applications`** (not an admin). Use your own Applications folder:
 
 ```bash
 brew install --cask --appdir=~/Applications wifi-lanes
 ```
-
-If **WiFi Lanes** is already in Applications (from the DMG) at the same version, let Homebrew take it
-over with `brew install --cask --adopt wifi-lanes`.
 
 From version 1.1, Homebrew also installs a `wifi-lanes` command: on its own it opens the app, and `wifi-lanes scan`
 prints one scan and the channel scores. Network names may be missing there, because macOS only shows
