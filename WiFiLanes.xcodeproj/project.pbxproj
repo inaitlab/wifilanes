@@ -35,6 +35,7 @@
 		AD2EF652C918438A0CD6CB5E /* MetricTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1ED8B71D89C636E4AB6D44 /* MetricTile.swift */; };
 		AF0EABBF4C15DEAF64F0CF3A /* OptionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E213AAAC0A8D9C3B6FE0292E /* OptionCard.swift */; };
 		B132564F38DD6B7874CA2608 /* AdvisorWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31E2F288E7CC8F5957E744C /* AdvisorWindow.swift */; };
+		BD9948F74FA7EA7DD63ED236 /* FirstScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEDEA5EC045AC48AE592967C /* FirstScanTests.swift */; };
 		BDF26B7AAFE8C310D8A0B7ED /* ChannelMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F923ED9903A83A53ECE09F0E /* ChannelMathTests.swift */; };
 		C45D246684529A375FBA21FF /* ChannelChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D91B37FE9AFCBFC961A0FF8 /* ChannelChart.swift */; };
 		C47D29DBE9A5C0A215353ED1 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FFC9475281F8ABC1D8828A6 /* Notifier.swift */; };
@@ -79,6 +80,7 @@
 		99E6100ACB9E10B5533E9B6C /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
 		A523B5C2FBE6AD81998D7216 /* WiFiLanes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WiFiLanes.entitlements; sourceTree = "<group>"; };
 		A728186968C818E829BB108A /* AppNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigation.swift; sourceTree = "<group>"; };
+		AEDEA5EC045AC48AE592967C /* FirstScanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstScanTests.swift; sourceTree = "<group>"; };
 		B01E9D47A5CED104084BC34D /* ScanModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanModels.swift; sourceTree = "<group>"; };
 		B31E2F288E7CC8F5957E744C /* AdvisorWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvisorWindow.swift; sourceTree = "<group>"; };
 		B9C0DA11D2E5718D11A413AD /* RouterAddressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouterAddressTests.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 				08EC4C1ED4469122D66D96A5 /* AlertRulesTests.swift */,
 				F923ED9903A83A53ECE09F0E /* ChannelMathTests.swift */,
 				D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */,
+				AEDEA5EC045AC48AE592967C /* FirstScanTests.swift */,
 				99E6100ACB9E10B5533E9B6C /* Fixtures.swift */,
 				C09E01CC4EFB4289F98E20E0 /* MultiRegionTests.swift */,
 				3D12BD2DD1A46710EC2EDCEB /* ReviewFixesTests.swift */,
@@ -327,6 +330,7 @@
 				43B6D4FBE702B6310B96BBFF /* AlertRulesTests.swift in Sources */,
 				BDF26B7AAFE8C310D8A0B7ED /* ChannelMathTests.swift in Sources */,
 				3426D528479560F6AF018BA7 /* ChannelScorerTests.swift in Sources */,
+				BD9948F74FA7EA7DD63ED236 /* FirstScanTests.swift in Sources */,
 				F1CFF90ACEBDEAD9E1A74FD8 /* Fixtures.swift in Sources */,
 				ED4D00B921C7A7B3FCB4B346 /* MultiRegionTests.swift in Sources */,
 				29D3D41AA94B0B32CB8AF865 /* ReviewFixesTests.swift in Sources */,

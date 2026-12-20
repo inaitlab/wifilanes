@@ -11,10 +11,11 @@ final class ReviewFixesTests: XCTestCase {
     }
 
     private func monitor(_ scanner: WiFiScanning = MockScanner(), location: LocationAuthorizer = LocationAuthorizer(),
-                         onAlert: @escaping (String) -> Void = { _ in }) -> Monitor {
+                         scanRest: TimeInterval = 0.1, onAlert: @escaping (String) -> Void = { _ in }) -> Monitor {
         let settings = AppSettings(defaults: UserDefaults(suiteName: "ReviewFixesTests-\(UUID())")!)
         return Monitor(scanner: scanner, settings: settings, location: location,
-                       notifier: Notifier { _, title, _ in onAlert(title) }, eventSettle: .milliseconds(50))
+                       notifier: Notifier { _, title, _ in onAlert(title) }, eventSettle: .milliseconds(50),
+                       scanRest: scanRest)
     }
 
     private func waitUntil(_ timeout: TimeInterval = 8, _ condition: () -> Bool) async -> Bool {
@@ -154,13 +155,13 @@ final class ReviewFixesTests: XCTestCase {
     func testGrantingLocationRescans() async {
         let scanner = WiFiRecoveryTests.SwitchableScanner()
         scanner.on = true
-        let location = LocationAuthorizer()
+        let location = LocationAuthorizer(live: false)
         location.update(.denied)
         let m = monitor(scanner, location: location)
         m.start()
-        _ = await waitUntil { scanner.calls == 1 }
+        _ = await waitUntil { scanner.calls == 3 } // past the warm-up; the timer is a minute away
         location.update(.authorized)
-        let rescanned = await waitUntil { scanner.calls == 2 }
+        let rescanned = await waitUntil { scanner.calls == 4 }
         XCTAssertTrue(rescanned, "should not wait for the next timed scan")
     }
 

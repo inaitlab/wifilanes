@@ -122,7 +122,8 @@ struct BandAnalysis: Sendable {
     var recommendation: Recommendation?
     /// Strongest foreign network overlapping the current channel.
     var strongestInterferer: AggregatedNetwork? { current?.strongest }
-    var ownNetwork: AggregatedNetwork? { networks.first(where: \.isOwn) }
+    /// Our router may have several networks (main, guest) on one radio: the strongest represents them.
+    var ownNetwork: AggregatedNetwork? { networks.filter(\.isOwn).max { $0.averageRSSI < $1.averageRSSI } }
 }
 
 /// Pure scoring: scan history in, ranked channel options and plain-language text out.
@@ -159,7 +160,7 @@ enum ChannelScorer {
         var order: [String] = []
 
         for snapshot in history.sorted(by: { $0.date < $1.date }) {
-            for (key, net) in keyed(snapshot.networks) {
+            for (key, net) in keyed(withoutRepeats(snapshot.networks)) {
                 if acc[key] == nil { acc[key] = Accumulator(latest: net); order.append(key) }
                 acc[key]!.latest = net
                 acc[key]!.totalMW += ChannelMath.milliwatts(Double(net.rssi))
@@ -183,6 +184,22 @@ enum ChannelScorer {
             )
         }
         markOwn(&result, connection: connection)
+        return result
+    }
+
+    /// macOS can list one access point more than once in a scan. Keep its strongest entry, so its
+    /// power isn't counted twice.
+    static func withoutRepeats(_ networks: [ScannedNetwork]) -> [ScannedNetwork] {
+        var index: [String: Int] = [:]
+        var result: [ScannedNetwork] = []
+        for n in networks {
+            if let b = n.bssid, let i = index[b] {
+                if n.rssi > result[i].rssi { result[i] = n }
+                continue
+            }
+            if let b = n.bssid { index[b] = result.count }
+            result.append(n)
+        }
         return result
     }
 

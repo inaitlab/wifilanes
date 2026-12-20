@@ -21,8 +21,7 @@ struct ChannelChart: View {
         .chartXAxis {
             AxisMarks(values: ticks.map(\.frequency)) { value in
                 AxisGridLine()
-                AxisTick()
-                AxisValueLabel(collisionResolution: .disabled) {
+                AxisValueLabel(anchor: .top, collisionResolution: .disabled) {
                     if let f = value.as(Double.self), let tick = ticks.first(where: { $0.frequency == f }) {
                         Text("\(tick.channel)").fixedSize()
                     }
@@ -207,7 +206,9 @@ struct ChannelChart: View {
             if n.id == analysis.strongestInterferer?.id { return 2 }
             return overlapping.contains(n.id) ? 1 : 0
         }
-        return analysis.networks.sorted {
+        // Our router's other networks (guest) share our block: drawing them looks like a second "you".
+        let own = analysis.ownNetwork?.id
+        return analysis.networks.filter { !$0.isOwn || $0.id == own }.sorted {
             layer($0) != layer($1) ? layer($0) < layer($1) : $0.averageRSSI > $1.averageRSSI
         }
     }
@@ -256,6 +257,21 @@ struct ChannelChart: View {
 
 #Preview {
     ChannelChart(analysis: Monitor.preview().analysis!)
+        .padding()
+        .frame(width: 620, height: 360)
+}
+
+#Preview("Router with a guest network, 2.4 GHz") {
+    let conn = ConnectionInfo(interfaceName: "en0", ssid: "Home", bssid: "a8:11:22:33:44:50",
+                              channel: WiFiChannel(band: .ghz2_4, number: 1, width: .mhz20), rssi: -55, noise: -96, txRate: 229, phyMode: .ax)
+    func net(_ ssid: String, _ bssid: String, _ ch: Int, _ rssi: Int) -> ScannedNetwork {
+        ScannedNetwork(ssid: ssid, bssid: bssid, channel: WiFiChannel(band: .ghz2_4, number: ch, width: .mhz20), rssi: rssi, noise: -96)
+    }
+    let snap = ScanSnapshot(date: .now, connection: conn, networks: [
+        net("Home", "a8:11:22:33:44:50", 1, -56), net("Home-guest", "aa:11:22:33:44:50", 1, -61),
+        net("Neighbor", "b8:00:00:00:00:01", 1, -81), net("Other", "b8:00:00:00:01:01", 6, -65),
+    ])
+    return ChannelChart(analysis: ChannelScorer.analyze(history: [snap], band: .ghz2_4))
         .padding()
         .frame(width: 620, height: 360)
 }

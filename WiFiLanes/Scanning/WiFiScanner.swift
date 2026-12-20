@@ -4,6 +4,13 @@ import os
 
 protocol WiFiScanning: Sendable {
     func scan() async throws -> ScanSnapshot
+    /// What the system already knows from its own recent scans, without using the radio (~25 ms
+    /// instead of 3–4 s). May be a little out of date. nil when there is nothing.
+    func cached() async -> ScanSnapshot?
+}
+
+extension WiFiScanning {
+    func cached() async -> ScanSnapshot? { nil }
 }
 
 enum WiFiScanError: LocalizedError {
@@ -34,11 +41,24 @@ final class WiFiScanner: WiFiScanning, @unchecked Sendable {
         }
     }
 
+    func cached() async -> ScanSnapshot? {
+        await withCheckedContinuation { continuation in
+            queue.async {
+                let snapshot = try? self.snapshot { $0.cachedScanResults() ?? [] }
+                continuation.resume(returning: snapshot.flatMap { $0.networks.isEmpty ? nil : $0 })
+            }
+        }
+    }
+
     private func scanBlocking() throws -> ScanSnapshot {
+        try snapshot { try $0.scanForNetworks(withSSID: nil) }
+    }
+
+    private func snapshot(_ find: (CWInterface) throws -> Set<CWNetwork>) throws -> ScanSnapshot {
         guard let interface = client.interface() else { throw WiFiScanError.noInterface }
         guard interface.powerOn() else { throw WiFiScanError.wifiOff }
 
-        let found = try interface.scanForNetworks(withSSID: nil)
+        let found = try find(interface)
         let networks = found.compactMap(Self.network(from:))
         let connection = Self.connection(from: interface)
 

@@ -145,6 +145,7 @@ struct ScanStatusText: View {
 
     private func text(now: Date) -> String {
         let every = "every \(Self.format(seconds: monitor.settings.effectiveScanInterval))"
+        if monitor.lastScanDate == nil, monitor.latest != nil { return "Showing recent results while scanning…" }
         guard let last = monitor.lastScanDate else { return "Waiting for first scan · \(every)" }
         let ago = max(0, Int(now.timeIntervalSince(last)))
         return "Last scan \(Self.format(seconds: ago)) ago · \(every)"

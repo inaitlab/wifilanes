@@ -230,10 +230,12 @@ Health is the worse of these two grades:
 - History resets when you move to another channel, access point or network, after a gap of more than
   15 minutes (sleep), and when Wi-Fi is turned off. A scan while disconnected doesn't count as a move,
   so a brief drop keeps the 5-scan average.
-- Scans run on a background queue at 30 s, 1 min (default) or 5 min intervals. There is a hard
-  30 s minimum, and it applies to the Rescan button too.
+- On launch, WiFi Lanes shows the results macOS already has while it runs its first scan.
+- Scans run on a background queue at 30 s, 1 min (default) or 5 min intervals, and the Rescan button
+  waits at least 30 s too. Two cases are quicker, 8 s after the previous scan: when Wi-Fi changes
+  state, and the first 3 scans after launch or a move, because a single scan often misses networks.
 - **New interference:** a network stronger than −70 dBm that overlaps your channel and wasn't there
-  in any of the recent scans. Nothing is sent on the first scan, right after you change channel or
+  in any of the recent scans. Nothing is sent during the first 3 scans, including right after you change channel or
   network, or when Location access changes.
 - **Low SNR:** SNR below your threshold (default 20 dB) for 3 scans in a row.
 - At most one notification of each kind every 30 minutes.

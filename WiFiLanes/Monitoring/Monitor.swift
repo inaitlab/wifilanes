@@ -26,14 +26,19 @@ final class Monitor {
     /// How long to let Wi-Fi settle after an event (power on, joining a network) before scanning,
     /// so the scan sees the new connection rather than a half-joined state.
     let eventSettle: Duration
-    /// Event-triggered scans may come this soon after the previous scan (instead of 30 s): they
-    /// are rare and user-driven, and waiting 30 s after turning Wi-Fi on feels broken.
-    static let eventScanGap: TimeInterval = 5
+    /// Event-triggered and warm-up scans may come this soon after the previous one finished (instead
+    /// of 30 s): waiting 30 s after turning Wi-Fi on feels broken. Any sooner and macOS doesn't
+    /// scan: within about 5 s it returns the previous results again.
+    let scanRest: TimeInterval
+    /// One scan often misses networks, so the first ones after a start or a move come quickly.
+    static let warmUpScans = 3
     /// Scans older than this when a new one arrives (the Mac slept) no longer describe the air.
     static let historyMaxGap: TimeInterval = 15 * 60
 
     init(scanner: WiFiScanning, settings: AppSettings, location: LocationAuthorizer, notifier: Notifier = Notifier(),
-         events: WiFiEventSource? = nil, eventSettle: Duration = .seconds(3)) {
+         events: WiFiEventSource? = nil, eventSettle: Duration = .seconds(3),
+         scanRest: TimeInterval = 8) {
+        self.scanRest = scanRest
         self.scanner = scanner
         self.events = events
         self.eventSettle = eventSettle
@@ -44,7 +49,13 @@ final class Monitor {
 
     var latest: ScanSnapshot? { history.last }
     var connection: ConnectionInfo? { latest?.connection }
-    var lastScanDate: Date? { latest?.date }
+    /// The latest real scan. nil while only the system's recent results are showing.
+    var lastScanDate: Date? { realScans == 0 ? nil : latest?.date }
+
+    /// Whether `history` starts with the system's recent results instead of a scan of ours. They
+    /// fill in what the first scans miss, and are dropped once there are enough of those.
+    private var startsWithCached = false
+    private var realScans: Int { history.count - (startsWithCached ? 1 : 0) }
 
     /// Names can be visible although the app's own status says otherwise, so go by the scan too.
     var showsLocationBanner: Bool { location.state != .authorized && latest?.hasBSSIDs != true }
@@ -55,6 +66,8 @@ final class Monitor {
     private var lastAttemptSkipped = false
     /// Last scan that actually reached the radio. Enforces the 30 s floor.
     private var lastRadioScan: Date?
+    private var lastRadioScanEnd: Date?
+    private var lastSNRCheck: Date?
 
     /// Earliest time another scan is allowed (scans are never closer than 30 s apart). An attempt
     /// that found Wi-Fi off didn't scan, so it doesn't count.
@@ -79,7 +92,10 @@ final class Monitor {
         guard loop == nil else { return }
         restartLoop()
         // Names and BSSIDs become readable: rescan instead of showing "hidden" until the next timer.
-        location.onAuthorized = { [weak self] in self?.wifiStateChanged() }
+        location.onAuthorized = { [weak self] in
+            Task { await self?.showCached() }
+            self?.wifiStateChanged()
+        }
         if let events, eventLoop == nil {
             let stream = events.events()
             eventLoop = Task { [weak self] in
@@ -119,8 +135,11 @@ final class Monitor {
         case .manual:
             return nextAllowedScan
         case .event:
-            return (lastRadioScan ?? .distantPast).addingTimeInterval(Self.eventScanGap)
+            return (lastRadioScanEnd ?? .distantPast).addingTimeInterval(scanRest)
         case .timer:
+            if lastError == nil, (1 ..< Self.warmUpScans).contains(realScans), let end = lastRadioScanEnd {
+                return end.addingTimeInterval(scanRest)
+            }
             // Wi-Fi off: check again after 30 s as a fallback (events normally come sooner),
             // instead of waiting a full interval that may be 5 min.
             let interval = lastAttemptSkipped ? AppSettings.minimumScanInterval : settings.effectiveScanInterval
@@ -152,10 +171,12 @@ final class Monitor {
         isScanning = true
         lastAttempt = .now
         defer { isScanning = false }
+        await showCached()
         let previousRadioScan = lastRadioScan
         do {
             lastRadioScan = .now
             let snapshot = try await scanner.scan()
+            lastRadioScanEnd = .now
             lastAttemptSkipped = false
             ingest(snapshot)
             lastError = nil
@@ -167,15 +188,29 @@ final class Monitor {
                 clearResults()
             } else {
                 lastAttemptSkipped = false
+                lastRadioScanEnd = .now
             }
             lastError = error.localizedDescription
             log.error("Scan failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
+    /// Shows the system's recent results right away when there is nothing (or nothing with names) to
+    /// show, so the window isn't empty during the first scan.
+    private func showCached() async {
+        func wanted() -> Bool { history.isEmpty || latest?.hasBSSIDs == false }
+        guard wanted(), let snapshot = await scanner.cached() else { return }
+        // Things may have changed while waiting.
+        guard wanted(), history.isEmpty || snapshot.hasBSSIDs == true else { return }
+        history = [snapshot]
+        startsWithCached = true
+        reanalyze()
+    }
+
     /// With Wi-Fi off there is no connection to show; keeping the last scan would look connected.
     private func clearResults() {
         history.removeAll()
+        startsWithCached = false
         analysis = nil
         health = nil
         lowSNRStreak = 0
@@ -197,10 +232,16 @@ final class Monitor {
         let isStale = history.last.map { snapshot.date.timeIntervalSince($0.date) > Self.historyMaxGap } ?? false
         if hasMoved || isStale {
             history.removeAll()
+            startsWithCached = false
             lowSNRStreak = 0
         }
         let recent = history
+        let warmedUp = realScans >= Self.warmUpScans
         history.append(snapshot)
+        if startsWithCached, realScans >= Self.warmUpScans {
+            history.removeFirst()
+            startsWithCached = false
+        }
         if history.count > AppSettings.historyLength {
             history.removeFirst(history.count - AppSettings.historyLength)
         }
@@ -209,7 +250,7 @@ final class Monitor {
         if let rec = result.recommendation, let cur = result.current {
             log.info("Current \(cur.channel.shortLabel, privacy: .public) score \(cur.score); best \(rec.option.channel.shortLabel, privacy: .public) score \(rec.option.score)")
         }
-        evaluateAlerts(recent: recent, latest: snapshot, analysis: result)
+        evaluateAlerts(recent: recent, warmedUp: warmedUp, latest: snapshot, analysis: result)
     }
 
     /// Recomputes the analysis from the current history, e.g. after the router settings change.
@@ -224,17 +265,22 @@ final class Monitor {
         return result
     }
 
-    private func evaluateAlerts(recent: [ScanSnapshot], latest: ScanSnapshot, analysis: BandAnalysis) {
+    private func evaluateAlerts(recent: [ScanSnapshot], warmedUp: Bool, latest: ScanSnapshot, analysis: BandAnalysis) {
         guard let conn = latest.connection else {
             lowSNRStreak = 0
             return
         }
-        if settings.notifyNewInterference,
+        // Until a few scans are in, a "new" network is usually one the first scan missed.
+        if settings.notifyNewInterference, warmedUp,
            let net = AlertRules.newInterferers(recent: recent, latest: latest).first {
             let msg = AlertRules.newInterferenceMessage(net, channel: conn.channel, recommendation: analysis.recommendation)
             notifier.post(.newInterference, title: msg.title, body: msg.body)
         }
 
+        // Warm-up scans are seconds apart: count them as one, so the streak still means minutes.
+        if let last = lastSNRCheck, lowSNRStreak > 0,
+           abs(latest.date.timeIntervalSince(last)) < Double(AppSettings.minimumScanInterval) - 5 { return }
+        lastSNRCheck = latest.date
         lowSNRStreak = AlertRules.lowSNRStreak(previous: lowSNRStreak, snr: conn.snr, threshold: settings.snrThreshold)
         if settings.notifyLowSNR, lowSNRStreak >= AlertRules.lowSNRScans {
             let msg = AlertRules.lowSNRMessage(conn, threshold: settings.snrThreshold)
