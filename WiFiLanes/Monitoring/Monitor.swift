@@ -29,6 +29,8 @@ final class Monitor {
     /// Event-triggered scans may come this soon after the previous scan (instead of 30 s): they
     /// are rare and user-driven, and waiting 30 s after turning Wi-Fi on feels broken.
     static let eventScanGap: TimeInterval = 5
+    /// Scans older than this when a new one arrives (the Mac slept) no longer describe the air.
+    static let historyMaxGap: TimeInterval = 15 * 60
 
     init(scanner: WiFiScanning, settings: AppSettings, location: LocationAuthorizer, notifier: Notifier = Notifier(),
          events: WiFiEventSource? = nil, eventSettle: Duration = .seconds(3)) {
@@ -73,6 +75,8 @@ final class Monitor {
     func start() {
         guard loop == nil else { return }
         restartLoop()
+        // Names and BSSIDs become readable: rescan instead of showing "hidden" until the next timer.
+        location.onAuthorized = { [weak self] in self?.wifiStateChanged() }
         if let events, eventLoop == nil {
             let stream = events.events()
             eventLoop = Task { [weak self] in
@@ -122,7 +126,8 @@ final class Monitor {
         }
     }
 
-    /// Wi-Fi was turned on/off, joined/left a network or roamed: rescan once things settle.
+    /// Wi-Fi was turned on/off, joined/left a network or roamed, or Location was granted: rescan
+    /// once things settle.
     /// Events often come in bursts (power, then link, then SSID), so they are debounced.
     func wifiStateChanged() {
         eventDebounce?.cancel()
@@ -156,6 +161,7 @@ final class Monitor {
                 // Wi-Fi off or no interface: nothing was scanned.
                 lastRadioScan = previousRadioScan
                 lastAttemptSkipped = true
+                clearResults()
             } else {
                 lastAttemptSkipped = false
             }
@@ -164,16 +170,33 @@ final class Monitor {
         }
     }
 
+    /// With Wi-Fi off there is no connection to show; keeping the last scan would look connected.
+    private func clearResults() {
+        history.removeAll()
+        analysis = nil
+        health = nil
+        lowSNRStreak = 0
+    }
+
+    /// Whether `new` is a different place in the air than `old`: another channel, access point or
+    /// network. Names and BSSIDs only count when both are known (they may be redacted).
+    private static func moved(from old: ConnectionInfo, to new: ConnectionInfo) -> Bool {
+        func differ(_ a: String?, _ b: String?) -> Bool { a != nil && b != nil && a != b }
+        return old.channel != new.channel || differ(old.bssid, new.bssid) || differ(old.ssid, new.ssid)
+    }
+
     func ingest(_ snapshot: ScanSnapshot) {
-        let previous = history.last
-        // Moving to a new channel invalidates the history (our own network's old entries would
-        // otherwise look like a neighbor when BSSIDs are redacted). A scan with no connection
-        // (a brief drop) doesn't count as a move, so reconnecting to the same channel keeps it.
-        if let new = snapshot.connection?.channel,
-           let old = history.last(where: { $0.connection != nil })?.connection?.channel,
-           old != new {
+        // Moving to a new channel or network invalidates the history (our own network's old entries
+        // would otherwise look like a neighbor), and so does a long gap. A scan with no connection
+        // (a brief drop) doesn't count as a move, so reconnecting to the same network keeps it.
+        let lastConnection = history.last(where: { $0.connection != nil })?.connection
+        let hasMoved = if let old = lastConnection, let new = snapshot.connection { Self.moved(from: old, to: new) } else { false }
+        let isStale = history.last.map { snapshot.date.timeIntervalSince($0.date) > Self.historyMaxGap } ?? false
+        if hasMoved || isStale {
             history.removeAll()
+            lowSNRStreak = 0
         }
+        let recent = history
         history.append(snapshot)
         if history.count > AppSettings.historyLength {
             history.removeFirst(history.count - AppSettings.historyLength)
@@ -183,7 +206,7 @@ final class Monitor {
         if let rec = result.recommendation, let cur = result.current {
             log.info("Current \(cur.channel.shortLabel, privacy: .public) score \(cur.score); best \(rec.option.channel.shortLabel, privacy: .public) score \(rec.option.score)")
         }
-        evaluateAlerts(previous: previous, latest: snapshot, analysis: result)
+        evaluateAlerts(recent: recent, latest: snapshot, analysis: result)
     }
 
     /// Recomputes the analysis from the current history, e.g. after the router settings change.
@@ -198,13 +221,13 @@ final class Monitor {
         return result
     }
 
-    private func evaluateAlerts(previous: ScanSnapshot?, latest: ScanSnapshot, analysis: BandAnalysis) {
+    private func evaluateAlerts(recent: [ScanSnapshot], latest: ScanSnapshot, analysis: BandAnalysis) {
         guard let conn = latest.connection else {
             lowSNRStreak = 0
             return
         }
         if settings.notifyNewInterference,
-           let net = AlertRules.newInterferers(previous: previous, latest: latest).first {
+           let net = AlertRules.newInterferers(recent: recent, latest: latest).first {
             let msg = AlertRules.newInterferenceMessage(net, channel: conn.channel, recommendation: analysis.recommendation)
             notifier.post(.newInterference, title: msg.title, body: msg.body)
         }

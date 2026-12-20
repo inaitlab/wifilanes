@@ -42,7 +42,7 @@ final class StressTests: XCTestCase {
                 }
             }
             let ingest = ms { _ = monitor(n) }
-            let alerts = ms { _ = AlertRules.newInterferers(previous: h[3], latest: h[4]) }
+            let alerts = ms { _ = AlertRules.newInterferers(recent: Array(h[0..<4]), latest: h[4]) }
             times[n] = t
             print(String(format: "QA perf n=%4d  analyze(3 bands)=%7.1f ms  monitor 5×ingest=%7.1f ms  alerts=%5.1f ms", n, t, ingest, alerts))
         }

@@ -93,6 +93,7 @@ final class AppSettings {
             return SMAppService.mainApp.status == .enabled
         }
         set {
+            launchAtLoginError = nil
             withMutation(keyPath: \.launchAtLogin) {
                 do {
                     if newValue {

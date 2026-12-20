@@ -33,7 +33,9 @@ struct AdvisorWindow: View {
                         .help(weak > 0 ? "\(weak) weaker than \(ChannelScorer.format(dBm: ChannelChart.weakDBm)) are drawn faint: they barely affect the score." : "")
                 }
 
-                if analysis.scanCount == 0 {
+                if analysis.scanCount == 0, let error = monitor.lastError {
+                    ContentUnavailableView(error, systemImage: "wifi.slash")
+                } else if analysis.scanCount == 0 {
                     ContentUnavailableView("Waiting for the first scan", systemImage: "wifi",
                                            description: Text("Results appear after WiFi Lanes finishes its first scan."))
                 } else {

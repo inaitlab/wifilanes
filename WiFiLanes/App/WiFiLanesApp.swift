@@ -1,6 +1,17 @@
 import SwiftUI
 
 @main
+enum Main {
+    @MainActor static func main() {
+        // `"WiFi Lanes" --scan-once` prints one scan to stdout and exits (debugging aid), without
+        // starting the app: no window, prompts or second scan.
+        if CommandLine.arguments.contains("--scan-once") {
+            WiFiLanesApp.scanOnceAndExit()
+        }
+        WiFiLanesApp.main()
+    }
+}
+
 struct WiFiLanesApp: App {
     @State private var monitor: Monitor
     @State private var navigation = AppNavigation()
@@ -9,10 +20,6 @@ struct WiFiLanesApp: App {
     private static let isPreview = ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
 
     init() {
-        // `"WiFi Lanes" --scan-once` prints one scan to stdout and exits (debugging aid).
-        if CommandLine.arguments.contains("--scan-once") {
-            Self.scanOnceAndExit()
-        }
         // `--mock` runs against the sample environment instead of the real Wi-Fi radio.
         let useMock = Self.isPreview || CommandLine.arguments.contains("--mock")
         // `--mock-dense=100` runs against a crowded generated environment (stress/UX checks).
@@ -55,7 +62,7 @@ struct WiFiLanesApp: App {
         }
     }
 
-    private static func scanOnceAndExit() {
+    static func scanOnceAndExit() -> Never {
         Task {
             do {
                 let snap = try await WiFiScanner().scan()
@@ -78,5 +85,6 @@ struct WiFiLanesApp: App {
             }
             exit(0)
         }
+        dispatchMain()
     }
 }

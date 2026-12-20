@@ -101,6 +101,7 @@ struct RouterLimits: Sendable, Hashable {
     /// 20 MHz channels missing from the router's channel menu.
     var excludedChannels: Set<Int> = []
     /// Widest width the router offers; nil means "assume 80 MHz, or the current width if wider".
+    /// Ignored on 2.4 GHz, where only 20 MHz is ever suggested.
     var maxWidth: ChannelWidth?
 }
 
@@ -210,11 +211,12 @@ enum ChannelScorer {
                 if b == mine || sameRadio { networks[i].isOwn = true }
             }
         }
-        // No BSSID to go on (redacted, or our AP missing from the scan list): take the entry on
-        // our exact channel whose signal is closest to the connection's.
+        // No BSSIDs to compare (redacted): take the entry on our exact channel whose signal is
+        // closest to the connection's. An entry whose BSSID is known to differ from ours is a
+        // neighbor, even if our own AP is missing from the scan list.
         if !networks.contains(where: \.isOwn) {
             let match = networks.indices
-                .filter { networks[$0].channel == c.channel }
+                .filter { networks[$0].channel == c.channel && (c.bssid == nil || networks[$0].bssid == nil) }
                 .min { abs(networks[$0].latestRSSI - c.rssi) < abs(networks[$1].latestRSSI - c.rssi) }
             if let i = match, abs(networks[i].latestRSSI - c.rssi) <= ownMatchToleranceDB {
                 networks[i].isOwn = true
@@ -247,11 +249,18 @@ enum ChannelScorer {
         let networks = all.filter { $0.channel.band == band }
         let currentChannel = connection.map(\.channel).flatMap { $0.band == band ? $0 : nil }
 
-        let maxWidth = router.maxWidth ?? max(.mhz80, currentChannel?.width ?? .mhz20)
+        // 2.4 GHz only has 20 MHz candidates, so 20 MHz is full width there, not a compromise.
+        let maxWidth = band == .ghz2_4 ? .mhz20 : router.maxWidth ?? max(.mhz80, currentChannel?.width ?? .mhz20)
         let regionAllowed = region.allowed?[band]
         let usable = (regionAllowed ?? ChannelMath.defaultAllowed(band)).subtracting(router.excludedChannels)
         var channels = ChannelMath.candidates(band: band, maxWidth: maxWidth, allowed: usable)
-        if let cur = currentChannel, !channels.contains(cur) { channels.append(cur) }
+        if let cur = currentChannel, !channels.contains(cur) {
+            // Candidates name a block by its first channel. With another primary (40/80 for 36–48)
+            // the same block is already listed: replace it, so it isn't its own alternative.
+            let span = ChannelMath.span(of: cur)
+            channels.removeAll { ChannelMath.span(of: $0) == span }
+            channels.append(cur)
+        }
 
         let ownKeys = Set(all.filter(\.isOwn).map(\.id))
         let historyKeyed = history.map { keyed($0.networks).filter { !ownKeys.contains($0.0) } }
@@ -477,8 +486,8 @@ enum ChannelScorer {
         return "Your \(width) channel shares airtime with a neighbor \(comparison) your own router\(extra)."
     }
 
-    /// If the target is narrower than the current/widest option, compare with the same block one
-    /// width up and say what the extra width would cost in interference.
+    /// If a wider option covers the target's block, say what the extra width would cost in
+    /// interference, worded for whether the switch narrows the current width or not.
     private static func widthTradeOff(_ target: ChannelOption, current: ChannelOption?, options: [ChannelOption]) -> String? {
         let wider = options
             .filter { $0.channel.width > target.channel.width
@@ -486,15 +495,19 @@ enum ChannelScorer {
             .min { $0.channel.width < $1.channel.width }
         guard let wider, wider.interferenceDBm - target.interferenceDBm >= 3 else { return nil }
 
-        let reference = max(current?.channel.width ?? wider.channel.width, wider.channel.width)
-        let ratio = reference.effectiveMHz / target.channel.width.effectiveMHz
-        let narrowing = switch ratio {
+        let added = wider.overlapping.first { w in !target.overlapping.contains { $0.id == w.id } }
+        let at = added.map { " (\($0.name) at \(format(dBm: $0.averageRSSI)))" } ?? ""
+        let cost = "\(wider.channel.width.label) would pick up interference\(at)."
+
+        let targetMHz = target.channel.width.effectiveMHz
+        guard let currentMHz = current?.channel.width.effectiveMHz, currentMHz > targetMHz else {
+            return "\(target.channel.width.label) is the cleaner choice here: \(cost)"
+        }
+        let narrowing = switch currentMHz / targetMHz {
         case 2: "Halving the width"
         case 4: "Going to a quarter of the width"
         default: "Narrowing to \(target.channel.width.label)"
         }
-        let added = wider.overlapping.first { w in !target.overlapping.contains { $0.id == w.id } }
-        let at = added.map { " (\($0.name) at \(format(dBm: $0.averageRSSI)))" } ?? ""
-        return "\(narrowing) trades some peak speed for a cleaner channel: \(wider.channel.width.label) would pick up interference\(at)."
+        return "\(narrowing) trades some peak speed for a cleaner channel: \(cost)"
     }
 }

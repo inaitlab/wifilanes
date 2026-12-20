@@ -9,6 +9,8 @@ final class LocationAuthorizer: NSObject, CLLocationManagerDelegate {
     enum State { case notDetermined, authorized, denied }
 
     private(set) var state: State = .notDetermined
+    /// Called when access goes from not granted to granted.
+    @ObservationIgnored var onAuthorized: (() -> Void)?
     private let manager = CLLocationManager()
 
     override init() {
@@ -25,7 +27,14 @@ final class LocationAuthorizer: NSObject, CLLocationManagerDelegate {
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
-        MainActor.assumeIsolated { state = Self.map(status) }
+        // Delivered on the main thread: the manager is created there.
+        MainActor.assumeIsolated { update(Self.map(status)) }
+    }
+
+    func update(_ new: State) {
+        let granted = new == .authorized && state != .authorized
+        state = new
+        if granted { onAuthorized?() }
     }
 
     private static func map(_ status: CLAuthorizationStatus) -> State {

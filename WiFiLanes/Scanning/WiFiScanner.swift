@@ -42,9 +42,10 @@ final class WiFiScanner: WiFiScanning, @unchecked Sendable {
         let networks = found.compactMap(Self.network(from:))
         let connection = Self.connection(from: interface)
 
-        log.info("Scan: \(networks.count) networks; connected to \(connection?.ssid ?? "<redacted>", privacy: .public) \(connection?.bssid ?? "<no bssid>", privacy: .public) ch \(connection?.channel.shortLabel ?? "-", privacy: .public) rssi \(connection?.rssi ?? 0) noise \(connection?.noise ?? 0) country \(interface.countryCode() ?? "-", privacy: .public)")
+        // Names and BSSIDs can reveal where the Mac is, so they stay private in the system log.
+        log.info("Scan: \(networks.count) networks; connected to \(connection?.ssid ?? "<redacted>", privacy: .private) \(connection?.bssid ?? "<no bssid>", privacy: .private) ch \(connection?.channel.shortLabel ?? "-", privacy: .public) rssi \(connection?.rssi ?? 0) noise \(connection?.noise ?? 0) country \(interface.countryCode() ?? "-", privacy: .public)")
         for n in networks.sorted(by: { $0.rssi > $1.rssi }) {
-            log.debug("  \(n.channel.band.label, privacy: .public) ch \(n.channel.shortLabel, privacy: .public) \(n.rssi) dBm \(n.ssid ?? "<redacted>", privacy: .public) \(n.bssid ?? "", privacy: .public)")
+            log.debug("  \(n.channel.band.label, privacy: .public) ch \(n.channel.shortLabel, privacy: .public) \(n.rssi) dBm \(n.ssid ?? "<redacted>", privacy: .private) \(n.bssid ?? "", privacy: .private)")
         }
         return ScanSnapshot(date: .now, connection: connection, networks: networks,
                             allowedChannels: Self.allowedChannels(from: interface),

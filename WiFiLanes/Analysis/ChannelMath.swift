@@ -98,12 +98,22 @@ enum ChannelMath {
     }
 
     /// Contiguous ranges of standard channels that are not in `allowed`, as spans (for shading).
+    /// 2.4 GHz channels overlap, so there each one only claims the 5 MHz around its center (out to
+    /// the band edge for the first and last); its full span would shade legal neighbors too.
     static func disallowedSpans(band: Band, allowed: Set<Int>?) -> [FrequencySpan] {
         guard let allowed else { return [] }
         var spans: [FrequencySpan] = []
-        for ch in validChannels(band) where !allowed.contains(ch) {
-            let s = span(of: WiFiChannel(band: band, number: ch, width: .mhz20))
-            if let last = spans.last, s.lo - last.hi <= 5 {
+        let valid = validChannels(band)
+        // Bridges the 5 MHz hole between 144 and 149 on 5 GHz.
+        let joinGap = band == .ghz2_4 ? 0.0 : 5.0
+        for ch in valid where !allowed.contains(ch) {
+            var s = span(of: WiFiChannel(band: band, number: ch, width: .mhz20))
+            if band == .ghz2_4 {
+                let center = s.center
+                if ch != valid.first { s.lo = center - 2.5 }
+                if ch != valid.last { s.hi = center + 2.5 }
+            }
+            if let last = spans.last, s.lo - last.hi <= joinGap {
                 spans[spans.count - 1].hi = s.hi
             } else {
                 spans.append(s)

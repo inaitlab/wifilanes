@@ -10,10 +10,17 @@ enum AlertRules {
     static let lowSNRScans = 3
 
     /// Networks overlapping our channel in `latest`, stronger than the threshold, that were not
-    /// overlapping in `previous`. Empty on the first scan or right after a channel change.
-    static func newInterferers(previous: ScanSnapshot?, latest: ScanSnapshot) -> [AggregatedNetwork] {
-        guard let previous, let conn = latest.connection,
-              previous.connection?.channel == conn.channel else { return [] }
+    /// overlapping in any of the `recent` scans before it (one scan often misses a network that is
+    /// still there). Only scans on the same channel and with the same BSSID visibility count:
+    /// networks are identified differently once Location is granted, so all would look new. Empty
+    /// when no such scan exists, e.g. on the first scan or right after a channel change.
+    static func newInterferers(recent: [ScanSnapshot], latest: ScanSnapshot) -> [AggregatedNetwork] {
+        guard let conn = latest.connection else { return [] }
+        let comparable = recent.filter {
+            $0.connection?.channel == conn.channel
+                && ($0.hasBSSIDs == nil || latest.hasBSSIDs == nil || $0.hasBSSIDs == latest.hasBSSIDs)
+        }
+        guard !comparable.isEmpty else { return [] }
         let span = ChannelMath.span(of: conn.channel)
 
         func overlapping(_ s: ScanSnapshot) -> [AggregatedNetwork] {
@@ -22,7 +29,7 @@ enum AlertRules {
                     && ChannelMath.overlapMHz($0.span, span) > 0
             }
         }
-        let before = Set(overlapping(previous).map(\.id))
+        let before = Set(comparable.flatMap { overlapping($0).map(\.id) })
         return overlapping(latest)
             .filter { !before.contains($0.id) && $0.latestRSSI > newInterfererThresholdDBm }
             .sorted { $0.latestRSSI > $1.latestRSSI }

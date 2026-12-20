@@ -14,7 +14,7 @@ final class AlertRulesTests: XCTestCase {
     func testNewStrongNeighborOnMyChannelAlerts() throws {
         let before = sampleWithout(aterm.bssid!)
         let after = MockScanner.sampleSnapshot(date: Fixtures.t0.addingTimeInterval(60))
-        let new = AlertRules.newInterferers(previous: before, latest: after)
+        let new = AlertRules.newInterferers(recent: [before], latest: after)
         XCTAssertEqual(new.map(\.name), ["Aterm-8F21"])
 
         let rec = ChannelScorer.analyze(history: [after], band: .ghz5).recommendation
@@ -27,21 +27,21 @@ final class AlertRulesTests: XCTestCase {
         let base = MockScanner.sampleSnapshot(date: Fixtures.t0)
         var weak = base
         weak.networks.append(Fixtures.net("Weak", "cc:00:00:00:00:01", .ghz5, 44, .mhz20, -75))
-        XCTAssertTrue(AlertRules.newInterferers(previous: base, latest: weak).isEmpty, "−75 dBm is under the −70 threshold")
+        XCTAssertTrue(AlertRules.newInterferers(recent: [base], latest: weak).isEmpty, "−75 dBm is under the −70 threshold")
 
         var elsewhere = base
         elsewhere.networks.append(Fixtures.net("Elsewhere", "cc:00:00:00:00:02", .ghz5, 149, .mhz20, -50))
-        XCTAssertTrue(AlertRules.newInterferers(previous: base, latest: elsewhere).isEmpty)
+        XCTAssertTrue(AlertRules.newInterferers(recent: [base], latest: elsewhere).isEmpty)
 
-        XCTAssertTrue(AlertRules.newInterferers(previous: nil, latest: base).isEmpty)
-        XCTAssertTrue(AlertRules.newInterferers(previous: base, latest: base).isEmpty, "already present")
+        XCTAssertTrue(AlertRules.newInterferers(recent: [], latest: base).isEmpty)
+        XCTAssertTrue(AlertRules.newInterferers(recent: [base], latest: base).isEmpty, "already present")
     }
 
     func testNoAlertAfterChannelChange() {
         let before = sampleWithout(aterm.bssid!)
         var after = MockScanner.sampleSnapshot(date: Fixtures.t0)
         after.connection?.channel = WiFiChannel(band: .ghz5, number: 40, width: .mhz80)
-        XCTAssertTrue(AlertRules.newInterferers(previous: before, latest: after).isEmpty)
+        XCTAssertTrue(AlertRules.newInterferers(recent: [before], latest: after).isEmpty)
     }
 
     func testLowSNRStreak() {

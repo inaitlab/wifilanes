@@ -128,7 +128,7 @@ private struct RouterSection: View {
     }
 
     private var widths: [ChannelWidth] {
-        selectedBand == .ghz2_4 ? [.mhz20, .mhz40] : [.mhz20, .mhz40, .mhz80, .mhz160]
+        [.mhz20, .mhz40, .mhz80, .mhz160]
     }
 
     var body: some View {
@@ -136,12 +136,15 @@ private struct RouterSection: View {
             SegmentedControl(options: Band.allCases.map { ($0.label, $0) },
                              selection: Binding(get: { selectedBand }, set: { band = $0 }))
 
-            Picker("Widest channel width", selection: Binding(
-                get: { settings.routerMaxWidth[selectedBand] },
-                set: { settings.routerMaxWidth[selectedBand] = $0 }
-            )) {
-                Text("Automatic").tag(ChannelWidth?.none)
-                ForEach(widths, id: \.self) { Text($0.label).tag(ChannelWidth?.some($0)) }
+            // Only 20 MHz is ever suggested on 2.4 GHz, so there is nothing to choose.
+            if selectedBand != .ghz2_4 {
+                Picker("Widest channel width", selection: Binding(
+                    get: { settings.routerMaxWidth[selectedBand] },
+                    set: { settings.routerMaxWidth[selectedBand] = $0 }
+                )) {
+                    Text("Automatic").tag(ChannelWidth?.none)
+                    ForEach(widths, id: \.self) { Text($0.label).tag(ChannelWidth?.some($0)) }
+                }
             }
 
             VStack(alignment: .leading, spacing: 8) {

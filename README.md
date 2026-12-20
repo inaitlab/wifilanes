@@ -50,7 +50,8 @@ Useful launch arguments (Scheme › Run › Arguments):
 | `--mock-dense=100` | Use a generated crowded environment (100 networks, or any count) for stress and UX checks |
 
 Logs go to the unified log under subsystem `io.github.inaitlab.wifilanes`:
-`log stream --predicate 'subsystem == "io.github.inaitlab.wifilanes"' --level debug`.
+`log stream --predicate 'subsystem == "io.github.inaitlab.wifilanes"' --level debug`. Network names and BSSIDs show as `<private>`;
+use `--scan-once` to see them.
 
 ## Signing
 
@@ -81,7 +82,7 @@ WiFi Lanes asks once at first launch. It never reads your location.
 - **Denied:** channels, widths, signal and noise still work, and so do the scoring and recommendations.
   Networks show as "Unnamed network", and the popover shows a banner with a button to the right page in
   System Settings. To turn it on later: **System Settings › Privacy & Security › Location Services ›
-  WiFi Lanes**, then reopen the popover.
+  WiFi Lanes**. Names appear after an automatic rescan a few seconds later.
 
 If the prompt never appears (for example, after a rebuild with a different signature), reset it:
 `tccutil reset Location io.github.inaitlab.wifilanes` (use your bundle ID).
@@ -132,7 +133,7 @@ I_dBm = 10·log10(I + 10^(−95/10))                         # −95 dBm noise f
 ```
 interference penalty = 70 × clamp((I_dBm + 95) / 50, 0, 1)    # −95 dBm → 0, −45 dBm or worse → 70
 width penalty        = 0 / 4 / 10 / 18 for 0 / 1 / 2 / 3 halvings below the widest width considered
-                       (80 MHz, or 160 if you already use 160)
+                       (80 MHz, or 160 if you already use 160; always 0 on 2.4 GHz)
 DFS penalty          = 8 if the channel touches 52–144 (5 GHz)
 weather-radar        = 4 more if it touches 120–128 in a region with a 10-minute radar check
 score                = 100 − all penalties
@@ -172,7 +173,7 @@ region in use. In regions with a weather-radar rule, options touching 120–128 
 10 minutes before using them.
 
 **Your router (Settings › Your router):** untick any 20 MHz channels your router's channel menu
-doesn't offer, and optionally set its widest width. That's enough to describe any router: wider
+doesn't offer, and optionally set its widest width (5 and 6 GHz). That's enough to describe any router: wider
 options are only suggested when every 20 MHz channel in the block is available, which is how router
 menus are built. Example: an NTT XG-100NE lists 36–64 and 100–140 at 20 MHz (no 144), so its 40 MHz
 menu ends at 136 and its 80 MHz menu ends at 128. Unticking 144 reproduces both.
@@ -208,12 +209,14 @@ Health is the worse of these two grades:
 
 ## Monitoring and notifications
 
-- History resets when you move to another channel. A scan while disconnected doesn't count as a move,
+- History resets when you move to another channel, access point or network, after a gap of more than
+  15 minutes (sleep), and when Wi-Fi is turned off. A scan while disconnected doesn't count as a move,
   so a brief drop keeps the 5-scan average.
 - Scans run on a background queue at 30 s, 1 min (default) or 5 min intervals. There is a hard
   30 s minimum, and it applies to the Rescan button too.
 - **New interference:** a network stronger than −70 dBm that overlaps your channel and wasn't there
-  in the previous scan. Nothing is sent on the first scan or right after you change channel.
+  in any of the recent scans. Nothing is sent on the first scan, right after you change channel or
+  network, or when Location access changes.
 - **Low SNR:** SNR below your threshold (default 20 dB) for 3 scans in a row.
 - At most one notification of each kind every 30 minutes.
 

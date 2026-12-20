@@ -10,6 +10,7 @@
 		15D627D3C3FC0A13B363A497 /* Styles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82177BC6D30AA4ADAECAC3CA /* Styles.swift */; };
 		1FAA16004B6A731766D7A0DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FD4FE4C852D09C0022719BBA /* Assets.xcassets */; };
 		2065C6126E12912F1668F8AC /* WiFiRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D72FDC7AE992069AB78216D /* WiFiRecoveryTests.swift */; };
+		29D3D41AA94B0B32CB8AF865 /* ReviewFixesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D12BD2DD1A46710EC2EDCEB /* ReviewFixesTests.swift */; };
 		2F6FCF880217B7683EA2587A /* InterferenceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10284E4645DAFABDBE8AC50 /* InterferenceCard.swift */; };
 		3426D528479560F6AF018BA7 /* ChannelScorerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */; };
 		34D735622E285DFC8E79D02A /* WiFiScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F04F724B1C849C960300EA0 /* WiFiScanner.swift */; };
@@ -58,6 +59,7 @@
 		29C51F288DD141CB7C2CE098 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		2D33AD299194363DA39A3F7B /* WiFiLanesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WiFiLanesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D91B37FE9AFCBFC961A0FF8 /* ChannelChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelChart.swift; sourceTree = "<group>"; };
+		3D12BD2DD1A46710EC2EDCEB /* ReviewFixesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewFixesTests.swift; sourceTree = "<group>"; };
 		46AA4296DAC6326BBB51DA0B /* MenuBarPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopover.swift; sourceTree = "<group>"; };
 		4C78EDD4244D8F6CC351A178 /* StressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StressTests.swift; sourceTree = "<group>"; };
 		502690DA8A561E8E9691DBAA /* SegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentedControl.swift; sourceTree = "<group>"; };
@@ -112,6 +114,7 @@
 				D6B332BCC6F89280DAC8B0C8 /* ChannelScorerTests.swift */,
 				99E6100ACB9E10B5533E9B6C /* Fixtures.swift */,
 				C09E01CC4EFB4289F98E20E0 /* MultiRegionTests.swift */,
+				3D12BD2DD1A46710EC2EDCEB /* ReviewFixesTests.swift */,
 				4C78EDD4244D8F6CC351A178 /* StressTests.swift */,
 				0D72FDC7AE992069AB78216D /* WiFiRecoveryTests.swift */,
 			);
@@ -307,6 +310,7 @@
 				3426D528479560F6AF018BA7 /* ChannelScorerTests.swift in Sources */,
 				F1CFF90ACEBDEAD9E1A74FD8 /* Fixtures.swift in Sources */,
 				ED4D00B921C7A7B3FCB4B346 /* MultiRegionTests.swift in Sources */,
+				29D3D41AA94B0B32CB8AF865 /* ReviewFixesTests.swift in Sources */,
 				72FC2C2AC3DBF5CF1E8E9FAE /* StressTests.swift in Sources */,
 				2065C6126E12912F1668F8AC /* WiFiRecoveryTests.swift in Sources */,
 			);
