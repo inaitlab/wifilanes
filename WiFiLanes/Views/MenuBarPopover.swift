@@ -72,11 +72,22 @@ struct MenuBarPopover: View {
                 .help("Settings")
             }
             .controlSize(.small)
+            HStack {
+                Button("Open WiFi Lanes") { openMain(.monitor) }
+                Spacer()
+                Button("Quit") { NSApp.terminate(nil) }
+                    .keyboardShortcut("q")
+                    .help("Quit WiFi Lanes")
+            }
+            .controlSize(.small)
+            .padding(.top, 8)
         }
     }
 
-    private func openAdvisor() {
-        navigation.tab = .channels
+    private func openAdvisor() { openMain(.channels) }
+
+    private func openMain(_ tab: AppNavigation.Tab) {
+        navigation.tab = tab
         NSApp.activate()
         openWindow(id: MainWindow.id)
     }

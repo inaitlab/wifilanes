@@ -25,6 +25,20 @@ brew trust inaitlab/tap        # newer Homebrew asks you to trust third-party ta
 brew install --cask wifi-lanes
 ```
 
+If Homebrew asks for your password, your account probably can't write to `/Applications`. Installing
+to your own Applications folder doesn't need one:
+
+```bash
+brew install --cask --appdir=~/Applications wifi-lanes
+```
+
+If **WiFi Lanes** is already in Applications (from the DMG) at the same version, let Homebrew take it
+over with `brew install --cask --adopt wifi-lanes`.
+
+From version 1.1, Homebrew also installs a `wifi-lanes` command: on its own it opens the app, and `wifi-lanes scan`
+prints one scan and the channel scores. Network names may be missing there, because macOS only shows
+them to programs with Location access.
+
 On first launch, allow Location access: macOS only shows Wi-Fi network names to apps that have it.
 Your location is never stored or sent anywhere. Signed with Developer ID and notarized by Apple.
 
@@ -115,9 +129,10 @@ recommendation.
 
 ### 3. Interference on a candidate channel
 
-Your own network doesn't count. Neither do other networks from the same radio (same first 5 BSSID
-octets, same channel, such as a guest SSID). Neighbors get the same treatment: a router's guest/IoT
-SSIDs share its radio and airtime, so each neighboring radio counts once, at its strongest SSID. When BSSIDs are hidden, your network is matched by exact
+Your own network doesn't count. Neither do other networks from the same radio, such as a guest SSID
+(same channel, and a BSSID that differs only in the first or last octet). Neighbors get the same
+treatment: a router's guest/IoT SSIDs share its radio and airtime, so each neighboring radio counts
+once, at its strongest SSID. When BSSIDs are hidden, your network is matched by exact
 channel and closest RSSI.
 
 ```

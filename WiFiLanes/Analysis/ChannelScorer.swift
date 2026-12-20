@@ -202,13 +202,10 @@ enum ChannelScorer {
     private static func markOwn(_ networks: inout [AggregatedNetwork], connection: ConnectionInfo?) {
         guard let c = connection else { return }
         if let mine = c.bssid {
-            let prefix = mine.split(separator: ":").prefix(5).joined(separator: ":")
+            let myRadio = radioKey(bssid: mine, channel: c.channel)
             for i in networks.indices {
                 guard let b = networks[i].bssid else { continue }
-                let sameRadio = b.split(separator: ":").prefix(5).joined(separator: ":") == prefix
-                    && networks[i].channel.band == c.channel.band
-                    && networks[i].channel.number == c.channel.number
-                if b == mine || sameRadio { networks[i].isOwn = true }
+                if b == mine || radioKey(bssid: b, channel: networks[i].channel) == myRadio { networks[i].isOwn = true }
             }
         }
         // No BSSIDs to compare (redacted): take the entry on our exact channel whose signal is
@@ -291,12 +288,17 @@ enum ChannelScorer {
         return a.channel.number < b.channel.number
     }
 
-    /// Radio identity for a neighbor: BSSID minus its last octet, plus band and channel, so a
-    /// router's guest/IoT SSIDs (which share one radio and its airtime) count once. nil when the
-    /// BSSID is redacted.
+    /// Radio identity: the BSSID's middle four octets plus band and channel, so a router's
+    /// guest/IoT SSIDs (which share one radio and its airtime) count once. Routers derive those
+    /// BSSIDs by changing the last octet, or the first one (the "locally administered" bit and its
+    /// neighbors). Two routers matching on the other four and on the channel is very unlikely.
+    static func radioKey(bssid: String, channel: WiFiChannel) -> String {
+        bssid.split(separator: ":").dropFirst().prefix(4).joined(separator: ":") + "/\(channel.band.rawValue)/\(channel.number)"
+    }
+
+    /// nil when the BSSID is redacted.
     static func radioKey(_ n: AggregatedNetwork) -> String? {
-        guard let b = n.bssid else { return nil }
-        return b.split(separator: ":").prefix(5).joined(separator: ":") + "/\(n.channel.band.rawValue)/\(n.channel.number)"
+        n.bssid.map { radioKey(bssid: $0, channel: n.channel) }
     }
 
     /// Foreign networks in `band`, one per radio (the strongest SSID of each).

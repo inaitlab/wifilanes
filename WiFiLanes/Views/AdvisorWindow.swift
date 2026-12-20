@@ -50,7 +50,9 @@ struct AdvisorWindow: View {
                 .frame(width: 290)
         }
         .padding(20)
-        .sheet(isPresented: $showingHelp) { RouterHelpSheet() }
+        .sheet(isPresented: $showingHelp) {
+            RouterHelpSheet(routerAddress: RouterAddress.current(interface: monitor.connection?.interfaceName ?? "en0"))
+        }
     }
 
     private var legend: some View {
@@ -134,16 +136,27 @@ struct AdvisorWindow: View {
 }
 
 struct RouterHelpSheet: View {
-    @Environment(\.dismiss) private var dismiss
+    /// Nil when it can't be read; the steps then explain how to find it.
+    var routerAddress: String?
 
-    private let steps = [
-        "Find your router's address: System Settings › Wi-Fi › Details… › TCP/IP › Router (often 192.168.0.1 or 192.168.1.1).",
-        "Open that address in a browser and sign in. The password is often on a label on the router.",
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+
+    private var steps: [String] { signInSteps + [
         "Look for Wireless, Wi-Fi or WLAN settings, then the 5 GHz (or 2.4 GHz / 6 GHz) section. Some routers hide it under Advanced.",
         "Change Channel from Auto to the recommended number and set Channel Width (or Bandwidth) to the recommended width.",
         "If the router offers DFS channels separately, enable them only if you picked a DFS channel.",
         "Save or Apply. Devices reconnect within a few seconds; WiFi Lanes picks up the new channel on its next scan.",
-    ]
+    ] }
+
+    private var signInSteps: [String] {
+        if let routerAddress {
+            ["Click Open Router Page below (\(routerAddress)) and sign in. The password is often on a label on the router."]
+        } else {
+            ["Find your router's address: System Settings › Wi-Fi › Details… › TCP/IP › Router (often 192.168.0.1 or 192.168.1.1).",
+             "Open that address in a browser and sign in. The password is often on a label on the router."]
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -161,6 +174,10 @@ struct RouterHelpSheet: View {
                 }
             }
             HStack {
+                if let routerAddress, let url = RouterAddress.url(for: routerAddress) {
+                    Button("Open Router Page", systemImage: "safari") { openURL(url) }
+                        .help(url.absoluteString)
+                }
                 Spacer()
                 Button("Done") { dismiss() }
                     .keyboardShortcut(.defaultAction)
@@ -175,4 +192,8 @@ struct RouterHelpSheet: View {
     AdvisorWindow()
         .environment(Monitor.preview())
         .frame(width: 960, height: 640)
+}
+
+#Preview("Router help") {
+    RouterHelpSheet(routerAddress: "192.168.1.1")
 }

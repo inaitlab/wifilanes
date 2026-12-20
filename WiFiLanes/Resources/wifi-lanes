@@ -1,0 +1,21 @@
+#!/bin/bash
+# The `wifi-lanes` command. Homebrew links it into its bin folder. It finds the app it ships in,
+# because an app started through a link to its binary doesn't get its bundle (settings, permissions).
+set -euo pipefail
+
+contents=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+
+usage() {
+    cat <<TEXT
+Usage: wifi-lanes          Open WiFi Lanes
+       wifi-lanes scan     Print one scan and the channel scores
+       wifi-lanes help     Show this help
+TEXT
+}
+
+case "${1:-}" in
+    "") exec open "$(dirname "$contents")" ;;
+    scan) exec "$contents/MacOS/WiFi Lanes" --scan-once ;;
+    help | -h | --help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac

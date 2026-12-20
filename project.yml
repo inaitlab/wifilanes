@@ -18,7 +18,10 @@ targets:
     type: application
     platform: macOS
     sources:
-      - WiFiLanes
+      - path: WiFiLanes
+        excludes: [Resources]
+      - path: WiFiLanes/Resources/wifi-lanes   # the terminal command; no extension, so name its phase
+        buildPhase: resources
     info:
       path: WiFiLanes/App/Info.plist
       properties:

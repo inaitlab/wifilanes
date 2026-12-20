@@ -35,6 +35,29 @@ final class ReviewFixesTests: XCTestCase {
         }
     }
 
+    func testGuestNetworkWithChangedFirstOctetIsOwn() throws {
+        // a8 → aa (locally administered bit) and a8 → ae, as routers do for guest/IoT SSIDs.
+        let conn = Fixtures.connection(.ghz5, 36, .mhz80, bssid: "a8:11:22:33:44:50")
+        func net(_ ssid: String, _ bssid: String, _ ch: Int = 36) -> ScannedNetwork {
+            Fixtures.net(ssid, bssid, .ghz5, ch, .mhz80, -58)
+        }
+        let nets = ChannelScorer.aggregate(history: [Fixtures.snapshot(conn, [
+            net("Mine", "a8:11:22:33:44:50"), net("Guest", "aa:11:22:33:44:50"), net("IoT", "ae:11:22:33:44:51"),
+            net("Neighbor", "a8:11:22:33:45:50"), net("OtherRadio", "aa:11:22:33:44:52", 149),
+        ])], connection: conn)
+        XCTAssertEqual(Set(nets.filter(\.isOwn).compactMap(\.ssid)), ["Mine", "Guest", "IoT"])
+    }
+
+    func testNeighborGuestNetworkWithChangedFirstOctetCountsOnce() {
+        let conn = Fixtures.connection(.ghz5, 36, .mhz80)
+        let nets = ChannelScorer.aggregate(history: [Fixtures.snapshot(conn, [
+            own(.ghz5, 36, .mhz80),
+            Fixtures.net("Next", "b8:11:22:33:44:50", .ghz5, 36, .mhz80, -60),
+            Fixtures.net("Next-guest", "ba:11:22:33:44:50", .ghz5, 36, .mhz80, -61),
+        ])], connection: conn)
+        XCTAssertEqual(ChannelScorer.foreignRadios(nets, band: .ghz5).map(\.ssid), ["Next"])
+    }
+
     func testCurrentBlockIsNotItsOwnAlternative() throws {
         for primary in [36, 40, 44, 48] {
             let snap = Fixtures.snapshot(Fixtures.connection(.ghz5, primary, .mhz80), [own(.ghz5, primary, .mhz80)])

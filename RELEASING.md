@@ -30,6 +30,8 @@ Homebrew cask in your own tap (github.com/inaitlab/homebrew-tap).
    gh release create v<version> build/release/WiFiLanes-<version>.dmg --title "WiFi Lanes <version>" --notes "…"
    ```
 4. In the tap, set `version` and `sha256` (printed by the script) in `Casks/wifi-lanes.rb`, push.
+   For 1.1, also add the `wifi-lanes` command below the `app` line (1.0 doesn't contain it):
+   `binary "#{appdir}/WiFi Lanes.app/Contents/Resources/wifi-lanes"`
 5. Check on a clean account or Mac: `brew tap inaitlab/tap && brew trust inaitlab/tap && brew install --cask wifi-lanes`, open the app,
    grant Location, and confirm network names appear.
 
