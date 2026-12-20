@@ -82,9 +82,15 @@ struct AdvisorWindow: View {
             Text("Best options on \(analysis.band.label)")
                 .font(.headline)
 
-            let cards = Self.cards(for: analysis)
-            ForEach(cards) { option in
-                OptionCard(option: option, isTopPick: option.channel == analysis.recommendation?.option.channel)
+            // Without a scan every channel would look empty and score 100.
+            if analysis.scanCount > 0 {
+                ForEach(Self.cards(for: analysis)) { option in
+                    OptionCard(option: option, isTopPick: option.channel == analysis.recommendation?.option.channel)
+                }
+            } else {
+                Text("No scan results yet.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
 
             if let rec = analysis.recommendation, analysis.scanCount > 0 {

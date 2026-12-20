@@ -84,7 +84,7 @@ final class WiFiScanner: WiFiScanning, @unchecked Sendable {
         guard let channel = i.wlanChannel().flatMap(wifiChannel(from:)) else { return nil }
         return ConnectionInfo(
             interfaceName: i.interfaceName ?? "en0",
-            ssid: i.ssid(),
+            ssid: ScannedNetwork.normalizedSSID(i.ssid()).ssid,
             bssid: i.bssid()?.lowercased(),
             channel: channel,
             rssi: i.rssiValue(),
