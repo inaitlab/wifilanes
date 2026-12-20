@@ -11,8 +11,8 @@ settings:
     DEVELOPMENT_TEAM: 3GYFC32TY6
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "1.1.1"
+    CURRENT_PROJECT_VERSION: "4"
   configs:
     # Debug builds are a separate app to macOS. Otherwise they share the installed release's
     # permissions, and the different signature makes macOS ignore Location requests.
