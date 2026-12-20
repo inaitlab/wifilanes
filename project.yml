@@ -12,7 +12,13 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
+  configs:
+    # Debug builds are a separate app to macOS. Otherwise they share the installed release's
+    # permissions, and the different signature makes macOS ignore Location requests.
+    Debug:
+      APP_BUNDLE_ID: io.github.inaitlab.wifilanes.dev
+      APP_NAME_SUFFIX: " Dev"
 targets:
   WiFiLanes:
     type: application
@@ -25,7 +31,7 @@ targets:
     info:
       path: WiFiLanes/App/Info.plist
       properties:
-        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)$(APP_NAME_SUFFIX)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities

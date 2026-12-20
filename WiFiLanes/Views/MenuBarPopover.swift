@@ -18,8 +18,8 @@ struct MenuBarPopover: View {
                     tab = .monitor
                 }
 
-            if monitor.location.state != .authorized {
-                LocationBanner(state: monitor.location.state) { monitor.location.requestIfNeeded() }
+            if monitor.showsLocationBanner {
+                LocationBanner(state: monitor.location.bannerState) { monitor.location.requestFromUser() }
             }
 
             if let connection = monitor.connection {

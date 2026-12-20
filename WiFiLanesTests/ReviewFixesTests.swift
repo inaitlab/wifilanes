@@ -163,4 +163,29 @@ final class ReviewFixesTests: XCTestCase {
         let rescanned = await waitUntil { scanner.calls == 2 }
         XCTAssertTrue(rescanned, "should not wait for the next timed scan")
     }
+
+    // MARK: Location banner
+
+    func testUnansweredLocationRequestOffersSettings() async throws {
+        let location = LocationAuthorizer(live: false)
+        XCTAssertEqual(location.bannerState, .notDetermined)
+        location.requestFromUser(timeout: .milliseconds(20))
+        let offered = await waitUntil { location.bannerState == .denied }
+        XCTAssertTrue(offered)
+        location.update(.authorized)
+        XCTAssertEqual(location.bannerState, .authorized)
+    }
+
+    func testLocationBannerHiddenOnceNamesAreVisible() async {
+        for redacted in [false, true] {
+            let location = LocationAuthorizer(live: false)
+            let snap = redacted ? Fixtures.redactedHistory(count: 1)[0] : MockScanner.sampleSnapshot()
+            let m = monitor(MockScanner(snapshot: snap), location: location)
+            XCTAssertTrue(m.showsLocationBanner)
+            m.start()
+            let scanned = await waitUntil { m.lastScanDate != nil }
+            XCTAssertTrue(scanned)
+            XCTAssertEqual(m.showsLocationBanner, redacted)
+        }
+    }
 }

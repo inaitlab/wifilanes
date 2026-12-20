@@ -66,8 +66,8 @@ struct MonitorView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                if monitor.location.state != .authorized {
-                    LocationBanner(state: monitor.location.state) { monitor.location.requestIfNeeded() }
+                if monitor.showsLocationBanner {
+                    LocationBanner(state: monitor.location.bannerState) { monitor.location.requestFromUser() }
                 }
 
                 if let connection = monitor.connection, let analysis = monitor.analysis {

@@ -46,6 +46,9 @@ final class Monitor {
     var connection: ConnectionInfo? { latest?.connection }
     var lastScanDate: Date? { latest?.date }
 
+    /// Names can be visible although the app's own status says otherwise, so go by the scan too.
+    var showsLocationBanner: Bool { location.state != .authorized && latest?.hasBSSIDs != true }
+
     /// Last scan attempt, successful or not. Drives the timer so failures don't retry in a tight loop.
     private var lastAttempt: Date?
     /// Whether the last attempt failed before reaching the radio (Wi-Fi off, no interface).
